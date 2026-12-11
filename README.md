@@ -106,8 +106,8 @@ website/
 │   └── js/
 │       ├── clipboard.js        # Copy-to-clipboard for code blocks
 │       └── tag-filter.js       # Client-side instant tag filtering
-├── tags.html                   # Dynamic tag cloud & topic index
-├── about.md                    # About Geert Wesemael
-├── contact.md                  # Contact & discussions page
+├── tags.html                   # Dynamic tag cloud & topic index (/tags/)
+├── about.md                    # About Geert Wesemael (/about/)
+├── contact.md                  # Contact & discussions page (/contact/)
 └── index.html                  # Homepage with articles list
 ```

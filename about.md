@@ -2,6 +2,7 @@
 layout: page
 title: "About Geert Wesemael"
 subtitle: "Integration Specialist & Enterprise Middleware Engineer"
+permalink: /about/
 ---
 
 Hello, I'm **Geert Wesemael**, an Integration Specialist focusing on the IBM integration software ecosystem, containerized middleware, and enterprise architectures.
@@ -40,4 +41,4 @@ I welcome discussions, architectural questions, and topic suggestions:
 
 * **GitHub**: [github.com/GeertWesemael](https://github.com/GeertWesemael)
 * **LinkedIn**: [Connect on LinkedIn](https://www.linkedin.com/in/geertwesemael)
-* **Direct Inquiries**: Visit the [Contact Page]({{ '/contact.html' | relative_url }})
+* **Direct Inquiries**: Visit the [Contact Page]({{ '/contact/' | relative_url }})

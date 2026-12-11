@@ -38,11 +38,11 @@ nav:
   - title: "Articles"
     url: "/"
   - title: "Tags"
-    url: "/tags.html"
+    url: "/tags/"
   - title: "About"
-    url: "/about.html"
+    url: "/about/"
   - title: "Contact"
-    url: "/contact.html"
+    url: "/contact/"
 
 # Exclude from build
 exclude:

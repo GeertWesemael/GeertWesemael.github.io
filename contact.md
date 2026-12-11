@@ -2,6 +2,7 @@
 layout: page
 title: "Get in Touch"
 subtitle: "Questions, discussions, or topic requests on IBM Integration"
+permalink: /contact/
 ---
 
 I'm always open to discussing enterprise integration architectures, container recipes, and technical challenges across the IBM middleware portfolio.
