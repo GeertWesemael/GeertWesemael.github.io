@@ -1,0 +1,76 @@
+---
+layout: default
+title: "Topic Tags & Categories"
+---
+
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">Explore by Tag</h1>
+    <p class="page-subtitle">Filter articles across IBM integration middleware, container recipes, and architecture patterns.</p>
+  </header>
+
+  <!-- Tag Cloud (Dynamically renders ONLY tags currently present in published posts) -->
+  <section class="tags-cloud-section">
+    <div class="tags-cloud-title">Available Topics</div>
+    <div class="tags-cloud-pills">
+      {% for tag in site.tags %}
+        <a href="#{{ tag[0] | slugify }}" class="tag-cloud-item" data-tag="{{ tag[0] | slugify }}">
+          <span>#{{ tag[0] }}</span>
+          <span class="tag-count-badge">{{ tag[1].size }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Grouped Articles by Tag -->
+  <div class="tags-articles-container">
+    {% for tag in site.tags %}
+      <section class="tag-section-group" id="{{ tag[0] | slugify }}">
+        <h2 class="tag-section-heading">
+          <span style="color: var(--accent-cyan);">#</span>{{ tag[0] }}
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: normal;">({{ tag[1].size }} {% if tag[1].size == 1 %}article{% else %}articles{% endif %})</span>
+        </h2>
+
+        <div class="articles-grid">
+          {% for post in tag[1] %}
+            <a href="{{ post.url | relative_url }}" class="article-card">
+              <div class="card-meta-top">
+                <div class="card-categories">
+                  {% for cat in post.categories %}
+                    <span class="category-badge">{{ cat }}</span>
+                  {% endfor %}
+                </div>
+                <div class="card-time">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+                  <span>•</span>
+                  <span>
+                    {% assign words = post.content | number_of_words %}
+                    {% if words < 360 %}
+                      1 min read
+                    {% else %}
+                      {{ words | divided_by: 180 }} min read
+                    {% endif %}
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="card-title">{{ post.title }}</h3>
+
+              {% if post.summary %}
+                <p class="card-summary">{{ post.summary }}</p>
+              {% else %}
+                <p class="card-summary">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+              {% endif %}
+
+              <div class="card-tags">
+                {% for t in post.tags %}
+                  <span class="tag-pill">#{{ t }}</span>
+                {% endfor %}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,52 @@
+# Site Settings
+title: "Geert Wesemael"
+tagline: "IBM Integration Specialist"
+description: "Hands-on architectural blueprints, Docker recipes, and deep dives into IBM Integration platforms (webMethods, API Connect, MQ, ACE, Event Streams, DataPower)."
+url: "https://geertwesemael.github.io"
+baseurl: "" # Leave empty for <username>.github.io user site
+
+# Author Information
+author:
+  name: "Geert Wesemael"
+  role: "Integration Specialist"
+  bio: "Specializing in IBM Integration technologies, distributed middleware, B2B/EDI integration, microservices architectures, and containerized enterprise platforms."
+  github: "https://github.com/GeertWesemael"
+  linkedin: "https://www.linkedin.com/in/geertwesemael" # Update with your LinkedIn profile link if different
+  email: "geert.wesemael@ibm.com"
+
+# Build Settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: 'highlight'
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Permalinks
+permalink: /posts/:title/
+
+# Analytics (Cloudflare Web Analytics - 100% Free, Privacy-first, No cookies)
+# Paste your Cloudflare Web Analytics JS token here when created (e.g. "a1b2c3d4e5f6...")
+cloudflare_analytics_token: ""
+
+# Navigation
+nav:
+  - title: "Articles"
+    url: "/"
+  - title: "Tags"
+    url: "/tags.html"
+  - title: "About"
+    url: "/about.html"
+  - title: "Contact"
+    url: "/contact.html"
+
+# Exclude from build
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .DS_Store
