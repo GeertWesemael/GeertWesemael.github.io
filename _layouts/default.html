@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <!-- Main Stylesheet (with cache-buster) -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <!-- Feed -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
@@ -37,7 +37,7 @@
   {% include footer.html %}
 
   <!-- Core Scripts -->
-  <script src="{{ '/assets/js/clipboard.js' | relative_url }}"></script>
-  <script src="{{ '/assets/js/tag-filter.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/clipboard.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/tag-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

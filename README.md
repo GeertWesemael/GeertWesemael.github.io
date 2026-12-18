@@ -4,7 +4,40 @@ A modern, developer-centric static blog hosted on **GitHub Pages**, focused on I
 
 ---
 
-## 🚀 Quick Setup & Publishing to GitHub Pages
+## 💻 Running & Editing the Blog Locally
+
+You can run the blog locally with instant live reload so that whenever you edit or save any Markdown, HTML, or CSS file, your browser refreshes automatically without needing to commit or push to GitHub.
+
+### Option 1: Docker (Recommended — No Ruby or Gems required)
+
+From the `website/` directory, run:
+
+```bash
+cd /Users/geertwesemael/EWP_Repos/website
+docker compose up
+```
+
+Open **`http://localhost:4000`** in your browser. Any changes you make will live-reload immediately.
+
+To stop the local server: press `Ctrl + C` or run `docker compose down`.
+
+---
+
+### Option 2: Native Ruby & Bundler
+
+If you have Ruby installed on your Mac:
+
+```bash
+cd /Users/geertwesemael/EWP_Repos/website
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Open **`http://localhost:4000`** in your browser.
+
+---
+
+## 🚀 Publishing to GitHub Pages
 
 To publish this website on GitHub Pages at `https://geertwesemael.github.io`:
 
@@ -107,7 +140,6 @@ website/
 │       ├── clipboard.js        # Copy-to-clipboard for code blocks
 │       └── tag-filter.js       # Client-side instant tag filtering
 ├── tags.html                   # Dynamic tag cloud & topic index (/tags/)
-├── about.md                    # About Geert Wesemael (/about/)
-├── contact.md                  # Contact & discussions page (/contact/)
+├── about.md                    # Unified About & Connect page (/about/)
 └── index.html                  # Homepage with articles list
 ```

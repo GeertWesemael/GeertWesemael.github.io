@@ -1,36 +1,35 @@
 <footer class="site-footer">
   <div class="footer-container">
-    <div class="footer-content">
-      <div class="footer-brand">
-        <span class="footer-title">{{ site.title }}</span>
-        <p class="footer-description">{{ site.description }}</p>
+    <div class="footer-single-bar">
+      <span class="footer-copy">&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}</span>
+      <span class="footer-dot">·</span>
+      <div class="footer-social-icons">
+        <a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="GitHub" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <span class="footer-dot">·</span>
+        <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="LinkedIn" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <span class="footer-dot">·</span>
+        <a href="mailto:{{ site.author.email }}" class="footer-icon-link" title="Email ({{ site.author.email }})" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <span class="footer-dot">·</span>
+        <a href="{{ '/feed.xml' | relative_url }}" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="RSS Feed" aria-label="RSS Feed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6.18" cy="17.82" r="2.18"/>
+            <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.46-4.44-9.9-9.9-9.9z"/>
+          </svg>
+        </a>
       </div>
-
-      <div class="footer-links">
-        <div class="footer-links-group">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="{{ '/' | relative_url }}">All Articles</a></li>
-            <li><a href="{{ '/tags/' | relative_url }}">Browse by Tags</a></li>
-            <li><a href="{{ '/about/' | relative_url }}">About Geert</a></li>
-            <li><a href="{{ '/contact/' | relative_url }}">Get in Touch</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-group">
-          <h4>Connect</h4>
-          <ul>
-            <li><a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. Focused on IBM Integration & Enterprise Architecture.</p>
-      <p class="footer-tech">Hosted on GitHub Pages</p>
     </div>
   </div>
 </footer>

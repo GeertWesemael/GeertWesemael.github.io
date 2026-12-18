@@ -10,8 +10,9 @@ author:
   name: "Geert Wesemael"
   role: "Integration Specialist"
   bio: "Specializing in IBM Integration technologies, distributed middleware, B2B/EDI integration, microservices architectures, and containerized enterprise platforms."
+  avatar: "/assets/images/avatar.jpeg"
   github: "https://github.com/GeertWesemael"
-  linkedin: "https://www.linkedin.com/in/geertwesemael" # Update with your LinkedIn profile link if different
+  linkedin: "https://www.linkedin.com/in/geert-wesemael"
   email: "geert.wesemael@ibm.com"
 
 # Build Settings
@@ -41,12 +42,11 @@ nav:
     url: "/tags/"
   - title: "About"
     url: "/about/"
-  - title: "Contact"
-    url: "/contact/"
 
 # Exclude from build
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - docker-compose.yml
   - .DS_Store

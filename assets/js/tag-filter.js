@@ -4,26 +4,35 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const hash = window.location.hash.substring(1);
-  if (hash) {
-    filterByTag(hash);
-  }
-
-  // Handle clicking on tag cloud pills
+  const emptyPrompt = document.getElementById('tags-empty-prompt');
+  const tagSections = document.querySelectorAll('.tag-section-group');
   const tagCloudItems = document.querySelectorAll('.tag-cloud-item');
-  tagCloudItems.forEach((item) => {
-    item.addEventListener('click', (e) => {
-      const tagSlug = item.getAttribute('data-tag');
-      if (tagSlug) {
-        filterByTag(tagSlug);
+  const clearBtn = document.getElementById('clear-tag-filter-btn');
+
+  function updateFilter() {
+    const rawHash = window.location.hash.substring(1);
+    const cleanSlug = rawHash ? decodeURIComponent(rawHash).toLowerCase() : '';
+
+    if (!cleanSlug) {
+      // No tag selected: show prompt, hide all article sections
+      if (emptyPrompt) emptyPrompt.style.display = 'flex';
+      if (clearBtn) clearBtn.style.display = 'none';
+      tagSections.forEach((sec) => (sec.style.display = 'none'));
+      tagCloudItems.forEach((btn) => btn.classList.remove('active'));
+      return;
+    }
+
+    // A tag is selected: hide prompt, show matching section only
+    let found = false;
+    tagSections.forEach((sec) => {
+      if (sec.id === cleanSlug) {
+        sec.style.display = 'block';
+        found = true;
+      } else {
+        sec.style.display = 'none';
       }
     });
-  });
 
-  function filterByTag(slug) {
-    const cleanSlug = decodeURIComponent(slug).toLowerCase();
-    
-    // Highlight active tag pill
     tagCloudItems.forEach((btn) => {
       if (btn.getAttribute('data-tag') === cleanSlug) {
         btn.classList.add('active');
@@ -32,10 +41,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Scroll to the tag group section if present
-    const targetSection = document.getElementById(cleanSlug);
-    if (targetSection) {
-      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (found) {
+      if (emptyPrompt) emptyPrompt.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+    } else {
+      if (emptyPrompt) emptyPrompt.style.display = 'flex';
+      if (clearBtn) clearBtn.style.display = 'none';
     }
   }
+
+  // Initial check on load
+  updateFilter();
+
+  // Listen to hash changes (e.g. clicking tag pills or browser back/forward)
+  window.addEventListener('hashchange', updateFilter);
+
+  // Clear button click
+  if (clearBtn) {
+    clearBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.pushState(null, null, window.location.pathname);
+      updateFilter();
+    });
+  }
+
+  // Tag cloud items click (toggle off if clicking already active tag)
+  tagCloudItems.forEach((item) => {
+    item.addEventListener('click', (e) => {
+      const tagSlug = item.getAttribute('data-tag');
+      const currentHash = window.location.hash.substring(1);
+      if (currentHash === tagSlug) {
+        e.preventDefault();
+        history.pushState(null, null, window.location.pathname);
+        updateFilter();
+      }
+    });
+  });
 });

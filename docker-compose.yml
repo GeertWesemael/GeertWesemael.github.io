@@ -1,0 +1,15 @@
+services:
+  site:
+    image: jekyll/jekyll:pages
+    command: jekyll serve --watch --force_polling --livereload --host 0.0.0.0
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+    volumes:
+      - .:/srv/jekyll
+      - jekyll-vendor:/usr/gem/
+    environment:
+      JEKYLL_ENV: development
+
+volumes:
+  jekyll-vendor:
