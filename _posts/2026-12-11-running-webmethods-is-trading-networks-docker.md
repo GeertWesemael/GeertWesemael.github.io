@@ -3,7 +3,7 @@ layout: post
 title: "Running webMethods Integration Server with Trading Networks in Docker Containers"
 date: 2026-12-11 10:00:00 +0100
 categories: [webMethods, Containers & DevOps]
-tags: [webMethods, docker, docker-compose, trading-networks, integration-server, postgresql, on-premise]
+tags: [webMethods, docker, docker-compose, trading-networks, integration-server, postgresql, on-premise, B2B]
 summary: "A production-tested blueprint for containerizing IBM webMethods Integration Server 12.1 and Trading Networks with PostgreSQL and MWS using Docker Compose, WPM package provisioning, and startup dependency gating."
 ---
 
